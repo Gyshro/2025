@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Singularidade</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    background:black;
+    color:red;
+    font-family:Arial, Helvetica, sans-serif;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+#intro{
+    font-size:22px;
+    text-align:center;
+    padding:20px;
+    animation:pulse 1s infinite;
+}
+
+#btn{
+    display:none;
+    margin-top:30px;
+    padding:14px 30px;
+    background:none;
+    border:2px solid red;
+    color:red;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+@keyframes flash {
+    0%{background:black;}
+    50%{background:white;}
+    100%{background:black;}
+}
+
+.flash-bg{
+    animation:flash 0.5s linear infinite;
+}
+
+@keyframes pulse{
+    0%{opacity:1;}
+    50%{opacity:0.5;}
+    100%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    você entrou dentro de uma singularidade...
+</div>
+
+<button id="btn">Ver o que tem</button>
+
+<script>
+const intro = document.getElementById("intro");
+const btn = document.getElementById("btn");
+
+// piscar fundo por 4 segundos
+document.body.classList.add("flash-bg");
+
+setTimeout(()=>{
+    document.body.classList.remove("flash-bg");
+    intro.style.display="none";
+    btn.style.display="block";
+}, 4000);
+
+// botão agora leva direto pro YouTube
+btn.onclick = ()=>{
+    window.location.href = "https://www.youtube.com/watch?v=1oMou0gkDLw";
+};
+</script>
+
+</body>
+</html>
